@@ -57,3 +57,13 @@ Instead of `editconfigs`, we use `debian/control, genconfigs and updateconfigs` 
 
 **WARNING** If you copy a kernel config to .config, the build system will propose `make mrproper` to clean the kernel. DON'T DO IT! Otherwise the debian folder will be removed! Instead, remove the .config file will suppress the complaints.
 
+```
+$ debian/rules debian/control
+$ debian/rules genconfigs
+```
+
+These two commands will generate all merged kernel config in `CONFIGS` subfolder. You can edit the corresponding config file. After it is tested and ready to release, do
+
+```
+$ debian/rules updateconfigs
+```
