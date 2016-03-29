@@ -16,7 +16,7 @@ $ uname -r
 The following packages are required:
 
 ```
-$ sudo apt-get install build-essential kernel-package kernel-wedge libncurses5-dev dpkg-dev
+$ sudo apt-get install build-essential kernel-package kernel-wedge libncurses5-dev dpkg-dev gawk
 ```
 
 The following packages are used in development:
