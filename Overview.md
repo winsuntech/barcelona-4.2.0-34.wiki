@@ -24,3 +24,36 @@ The following packages are used in development:
 ```
 $ sudo apt-get install git gitk vim curl tree 
 ```
+
+Download kernel source code:
+```
+$ apt-get source linux-image-4.2.0-34-generic
+$ ls -sail
+total 137504
+413760      4 drwxrwxr-x  3 ma ma      4096  3月 29 13:35 .
+413740      4 drwxrwxr-x  3 ma ma      4096  3月 29 13:21 ..
+415054      4 drwxrwxr-x 27 ma ma      4096  3月 29 13:35 linux-lts-wily-4.2.0
+413765  10424 -rw-rw-r--  1 ma ma  10671472  3月 13 00:28 linux-lts-wily_4.2.0-34.39~14.04.1.diff.gz
+415047      8 -rw-rw-r--  1 ma ma      7271  3月 13 00:28 linux-lts-wily_4.2.0-34.39~14.04.1.dsc
+415048 127060 -rw-rw-r--  1 ma ma 130104114 11月  7 05:19 linux-lts-wily_4.2.0.orig.tar.gz
+$ cd linux-lts-wily-4.2.0
+```
+
+The official Ubuntu Guide:
+
+https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
+
+Change scripting file permissions, otherwise several file cannot be executed.
+
+```
+$ chmod a+x debian/scripts/* debian/scripts/misc/*
+```
+
+The official guide trigger `menuconfig` via `debian/rules editconfigs`, however, in my case, this will trigger a lot of `check-config` error on archs/platforms other than amd64. I did not dig the problem. A quick work-around can be found in:
+
+http://superuser.com/questions/546945/how-to-combine-ubuntu-debian-kernel-config-into-single-config
+
+Instead of `editconfigs`, we use `debian/control, genconfigs and updateconfigs` collaboratively to modify kernel config.
+
+**WARNING** If you copy a kernel config to .config, the build system will propose `make mrproper` to clean the kernel. DON'T DO IT! Otherwise the debian folder will be removed! Instead, remove the .config file will suppress the complaints.
+
